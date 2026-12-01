@@ -6,59 +6,78 @@
   <meta name="theme-color" content="#0d9488">
   <title>GeoPWA UTXJ</title>
   <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <!-- Mapa a pantalla completa -->
+  <div id="mapa"></div>
+
+  <!-- Barra superior -->
   <header class="topbar">
-    <div class="brand">
-      <span class="logo" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
-      </span>
-      <div>
-        <h1>GeoPWA</h1>
-        <p>UTXJ · IDGS 10° · Semana 13</p>
-      </div>
+    <span class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+    </span>
+    <div class="titulos">
+      <h1>GeoPWA</h1>
+      <p>UTXJ · IDGS 10° · Semana 13</p>
     </div>
+    <span id="chip-red" class="chip">En línea</span>
   </header>
 
-  <main class="layout">
-    <section class="panel">
+  <!-- Panel de control -->
+  <aside id="panel" class="panel">
+    <button id="btn-plegar" class="grab" aria-label="Mostrar u ocultar detalles"></button>
+
+    <div class="panel-head plegable">
       <p class="eyebrow">Geolocalización</p>
       <h2>¿Dónde estás ahora?</h2>
-      <p class="lead">Obtén tu latitud y longitud desde el navegador y míralas en un mapa interactivo.</p>
+    </div>
 
-      <button id="btn-ubicar">
+    <div class="botones col">
+      <button id="btn-ubicar" class="btn primario">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg>
         <span>Obtener Ubicación</span>
       </button>
+      <button id="btn-rastrear" class="btn secundario">Iniciar rastreo</button>
+    </div>
 
-      <div class="acciones">
-        <button id="btn-rastrear" class="btn-sec">Iniciar rastreo</button>
-        <button id="btn-vibrar" class="btn-sec" hidden>Vibrar</button>
-      </div>
-
-      <div class="card">
-        <span class="label">Coordenadas</span>
-        <p id="coordenadas">Esperando coordenadas...</p>
-      </div>
-
-      <div class="card card-destino">
-        <span class="label">Destino</span>
-        <p id="destino">Toca el mapa para elegir un destino</p>
-      </div>
-
-      <div id="estado" class="estado" hidden></div>
+    <section class="dato plegable">
+      <span class="label">Coordenadas</span>
+      <p id="coordenadas" class="mono">Esperando coordenadas...</p>
+      <p id="precision" class="sub">Precisión: sin datos</p>
     </section>
 
-    <section class="mapa-wrap">
-      <div id="mapa"></div>
-      <div id="mapa-vacio">
-        <svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
-        <p>Presiona el botón para ver tu ubicación en el mapa</p>
-      </div>
+    <section class="dato dato-destino plegable">
+      <span class="label">Destino</span>
+      <p id="destino">Toca el mapa para elegir un destino</p>
+      <p id="distancia" class="distancia" hidden></p>
+      <button id="btn-quitar" class="link" hidden>Quitar destino</button>
     </section>
-  </main>
+
+    <div class="botones plegable">
+      <button id="btn-vibrar" class="btn contorno">Probar vibración</button>
+      <button id="btn-instalar" class="btn contorno" hidden>Instalar app</button>
+    </div>
+
+    <div id="estado" class="estado" hidden></div>
+  </aside>
+
+  <!-- Aviso de llegada -->
+  <div id="llegada" class="modal" role="dialog" aria-modal="true" aria-labelledby="llegada-titulo" hidden>
+    <div class="modal-card">
+      <div class="check">
+        <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+      </div>
+      <h3 id="llegada-titulo">¡Ya llegaste a tu destino!</h3>
+      <p id="llegada-detalle"></p>
+      <div class="botones">
+        <button id="btn-vibrar-llegada" class="btn contorno">Vibrar de nuevo</button>
+        <button id="btn-cerrar-llegada" class="btn primario">Aceptar</button>
+      </div>
+    </div>
+  </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="app.js"></script>
