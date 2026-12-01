@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d9488">
+  <title>GeoPWA UTXJ</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+      </span>
+      <div>
+        <h1>GeoPWA</h1>
+        <p>UTXJ · IDGS 10° · Semana 13</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <p class="eyebrow">Geolocalización</p>
+      <h2>¿Dónde estás ahora?</h2>
+      <p class="lead">Obtén tu latitud y longitud desde el navegador y míralas en un mapa interactivo.</p>
+
+      <button id="btn-ubicar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg>
+        <span>Obtener Ubicación</span>
+      </button>
+
+      <div class="acciones">
+        <button id="btn-rastrear" class="btn-sec">Iniciar rastreo</button>
+        <button id="btn-vibrar" class="btn-sec" hidden>Vibrar</button>
+      </div>
+
+      <div class="card">
+        <span class="label">Coordenadas</span>
+        <p id="coordenadas">Esperando coordenadas...</p>
+      </div>
+
+      <div class="card card-destino">
+        <span class="label">Destino</span>
+        <p id="destino">Toca el mapa para elegir un destino</p>
+      </div>
+
+      <div id="estado" class="estado" hidden></div>
+    </section>
+
+    <section class="mapa-wrap">
+      <div id="mapa"></div>
+      <div id="mapa-vacio">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        <p>Presiona el botón para ver tu ubicación en el mapa</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
